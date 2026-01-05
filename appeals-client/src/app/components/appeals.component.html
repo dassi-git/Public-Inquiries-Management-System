@@ -1,0 +1,45 @@
+<div class="appeals-container">
+  <h1>ניהול פניות</h1>
+  
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    טוען פניות...
+  </div>
+
+  <table *ngIf="!isLoading && appeals.length > 0" class="appeals-table">
+    <thead>
+      <tr>
+        <th>מספר</th>
+        <th>שם לקוח</th>
+        <th>טלפון</th>
+        <th>תיאור הבעיה</th>
+        <th>סטטוס</th>
+        <th>פעולות</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let appeal of appeals">
+        <td>{{ appeal.id }}</td>
+        <td>{{ appeal.customerName }}</td>
+        <td>{{ appeal.phoneNumber }}</td>
+        <td>{{ appeal.issueDescription }}</td>
+        <td>{{ appeal.status || 'ממתין' }}</td>
+        <td>
+          <button 
+            class="handle-button" 
+            (click)="handleAppeal(appeal.id)"
+            [disabled]="appeal.status === 'In Treatment'">
+            טפל בפנייה
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && appeals.length === 0" class="no-data">
+    אין פניות להצגה
+  </div>
+</div>
