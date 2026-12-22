@@ -2,6 +2,8 @@
 
 A small full-stack app for a customer-support desk: incoming inquiries are listed newest first, and each one moves through the statuses New → In Treatment → Closed.
 
+![The inquiry list, with a button that moves an inquiry to In Treatment](docs/inquiries.png)
+
 ## Features
 
 - List all inquiries, newest first
